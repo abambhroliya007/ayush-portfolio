@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" x-data="projectsPage()" :class="{'dark': dark}" x-init="init()" class="scroll-smooth">
-<head>
+<html lang="en" x-data="projectsPage()" :class="{'dark': dark}" class="scroll-smooth"><head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Explore Ayush Bambhroliya's AI, automation, machine learning, computer vision, and full-stack software projects." />
@@ -322,8 +321,7 @@
 
       <template x-for="project in filteredProjects" :key="project.id">
 
-        <article class="project-card reveal group rounded-[1.6rem] overflow-hidden bg-paper dark:bg-[#17211B] border border-gold/15 dark:border-gold/10">
-
+<article class="project-card reveal in group rounded-[1.6rem] overflow-hidden bg-paper dark:bg-[#17211B] border border-gold/15 dark:border-gold/10">
           <a :href="project.url" class="block image-wrap h-56 relative">
 
             <img
@@ -403,26 +401,37 @@
 
             </div>
 
-            <div class="flex items-center justify-between gap-4 pt-5 border-t border-gold/10">
+           <div class="flex flex-wrap items-center gap-x-4 gap-y-3 pt-5 border-t border-gold/10">
 
-              <a
-                :href="project.url"
-                class="nav-link inline-flex items-center gap-2 text-sm font-semibold text-forest dark:text-[#F4EFE6] hover:text-gold"
-              >
-                View project →
-              </a>
+  <a
+    :href="project.url"
+    class="nav-link inline-flex items-center gap-2 text-sm font-semibold text-forest dark:text-[#F4EFE6] hover:text-gold"
+  >
+    View project →
+  </a>
 
-              <a
-                x-show="project.liveUrl"
-                :href="project.liveUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-xs font-semibold text-gold hover:text-gold-light"
-              >
-                Live demo ↗
-              </a>
+  <a
+    x-show="project.liveUrl"
+    :href="project.liveUrl"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="text-xs font-semibold text-gold hover:text-gold-light"
+  >
+    Live demo ↗
+  </a>
 
-            </div>
+  <a
+    x-show="project.githubUrl"
+    x-cloak
+    :href="project.githubUrl || null"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="text-xs font-semibold text-forest/70 dark:text-[#F4EFE6]/70 hover:text-gold"
+  >
+    Source code ↗
+  </a>
+
+</div>
 
           </div>
 
@@ -544,7 +553,8 @@ function projectsPage(){
   desc: 'A full-stack AI group entertainment recommendation platform that interprets natural-language preferences, protects genuine deal-breakers, and ranks the strongest movie or TV choice for the group as a whole.',
   img: 'commonground-screenshot.png',
   url: 'commonground.html',
-  liveUrl: 'https://commonground-tau.vercel.app/'
+  liveUrl: 'https://commonground-tau.vercel.app/',
+githubUrl: 'https://github.com/abambhroliya007/commonground'
 },
 
       {
@@ -559,7 +569,8 @@ function projectsPage(){
         desc:'An AI-powered route planner that transforms natural-language goals into ranked destinations, optimized multi-stop routes, interactive maps, and trip timelines.',
         img:'maps-goal-planner-screenshot.png',
         url:'maps-goal-planner.html',
-        liveUrl: 'https://maps-goal-planner-rjzi.vercel.app/'      },
+        liveUrl: 'https://maps-goal-planner-rjzi.vercel.app/',
+githubUrl: 'https://github.com/abambhroliya007/maps-goal-planner'   },
 
       {
         id:2,
@@ -648,7 +659,8 @@ function projectsPage(){
         desc:'An interactive stock-analysis platform that processes financial data, applies machine-learning models, and turns model output into understandable investment research insights.',
         img:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1000&q=85',
         url:'ml-stock-analysis-assistant.html',
-        liveUrl:'https://ml-stock-assistant-5hu7gkpha2p6n52ayppwny.streamlit.app/'
+liveUrl:'https://ml-stock-assistant-5hu7gkpha2p6n52ayppwny.streamlit.app/',
+githubUrl:'https://github.com/abambhroliya007/ml-stock-assistant'        
       }
 
     ],

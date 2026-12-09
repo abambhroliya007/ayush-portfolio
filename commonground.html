@@ -1,14 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" x-data="page()" :class="{dark:'dark'}">
+<html lang="en" x-data="page()" :class="{dark: dark}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
-<meta
-  name="description"
-  content="CommonGround is a full-stack AI-powered group entertainment recommendation platform that turns natural-language preferences into explainable movie and TV recommendations for groups."
->
-
+<meta name="description" content="CommonGround — a full-stack AI group entertainment recommendation platform.">
 <title>CommonGround — Ayush Bambhroliya</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
@@ -16,14 +11,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link
-  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
+:root {
   --cream:#f4efe3;
   --paper:#fffdf7;
   --green:#173f35;
@@ -34,18 +25,7 @@
   --line:#d9d1bf;
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  font-family:"DM Sans",sans-serif;
-  background:var(--cream);
-  color:var(--ink);
-  transition:.3s;
-}
-
-body.dark{
+html.dark {
   --cream:#0f1815;
   --paper:#16231f;
   --green:#d7e6df;
@@ -56,7 +36,18 @@ body.dark{
   --line:#31453d;
 }
 
-.noise{
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  font-family:"DM Sans",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  transition:.3s;
+}
+
+.noise {
   position:fixed;
   inset:0;
   pointer-events:none;
@@ -65,20 +56,20 @@ body.dark{
   z-index:100;
 }
 
-h1,h2,h3{
+h1,h2,h3 {
   font-family:"Cormorant Garamond",serif;
 }
 
-a{color:inherit}
+a {color:inherit}
 
-.wrap{
+.wrap {
   width:min(1120px,calc(100% - 40px));
   margin:auto;
 }
 
-/* NAV */
+/* NAVIGATION */
 
-.nav{
+.nav {
   position:fixed;
   top:14px;
   left:0;
@@ -86,42 +77,44 @@ a{color:inherit}
   z-index:50;
 }
 
-.navin{
+.navin {
   height:62px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   padding:0 18px;
-  border:1px solid color-mix(in srgb,var(--line) 80%,transparent);
+  border:1px solid var(--line);
   background:color-mix(in srgb,var(--paper) 80%,transparent);
   backdrop-filter:blur(18px);
   border-radius:999px;
   box-shadow:0 12px 35px rgba(25,45,38,.08);
 }
 
-.brand{
+.brand {
   text-decoration:none;
-  font-family:"Cormorant Garamond";
+  font-family:"Cormorant Garamond",serif;
   font-size:28px;
   font-weight:700;
   color:var(--green);
 }
 
-.links{
+.links {
   display:flex;
   gap:24px;
   align-items:center;
   font-size:14px;
 }
 
-.links a{
+.links a {
   text-decoration:none;
   color:var(--muted);
 }
 
-.links a:hover{color:var(--green)}
+.links a:hover {
+  color:var(--green);
+}
 
-.iconbtn{
+.iconbtn {
   width:38px;
   height:38px;
   border-radius:50%;
@@ -133,13 +126,13 @@ a{color:inherit}
 
 /* HERO */
 
-.hero{
+.hero {
   padding:150px 0 64px;
   position:relative;
   overflow:hidden;
 }
 
-.hero:before{
+.hero:before {
   content:"";
   position:absolute;
   width:520px;
@@ -149,9 +142,10 @@ a{color:inherit}
   opacity:.13;
   right:-160px;
   top:20px;
+  pointer-events:none;
 }
 
-.eyebrow{
+.eyebrow {
   font-size:12px;
   letter-spacing:.18em;
   text-transform:uppercase;
@@ -159,29 +153,30 @@ a{color:inherit}
   font-weight:700;
 }
 
-.hero h1{
-  font-size:clamp(52px,8vw,92px);
+.hero h1 {
+  font-size:clamp(48px,8vw,92px);
   line-height:.92;
   margin:20px 0;
   color:var(--green);
   max-width:900px;
+  overflow-wrap:anywhere;
 }
 
-.lead{
+.lead {
   font-size:20px;
   line-height:1.75;
   color:var(--muted);
   max-width:820px;
 }
 
-.actions{
+.actions {
   display:flex;
   gap:12px;
   flex-wrap:wrap;
   margin-top:30px;
 }
 
-.btn{
+.btn {
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -192,52 +187,51 @@ a{color:inherit}
   font-size:14px;
   font-weight:700;
   border:1px solid var(--green);
-  transition:
-    transform .25s ease,
-    background .25s ease,
-    color .25s ease,
-    border-color .25s ease;
+  transition:transform .25s ease,
+             background .25s ease,
+             color .25s ease,
+             border-color .25s ease;
 }
 
-.btn:hover{
+.btn:hover {
   transform:translateY(-2px);
 }
 
-.primary{
+.primary {
   background:var(--green);
   color:var(--paper);
 }
 
-.primary:hover{
+.primary:hover {
   background:var(--green2);
 }
 
-.secondary{
+.secondary {
   background:transparent;
   color:var(--green);
 }
 
-.secondary:hover{
+.secondary:hover {
   color:var(--gold);
   border-color:var(--gold);
 }
 
-.meta{
+.meta {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:14px;
   margin-top:48px;
 }
 
-.meta>div,
-.card{
+.meta>div,.card {
   background:color-mix(in srgb,var(--paper) 90%,transparent);
   border:1px solid var(--line);
   border-radius:22px;
   padding:22px;
+  min-width:0;
 }
 
-.meta small{
+.meta small {
   display:block;
   color:var(--gold);
   text-transform:uppercase;
@@ -247,11 +241,11 @@ a{color:inherit}
 
 /* SCREENSHOT */
 
-.shot{
+.shot {
   margin:0 auto 64px;
 }
 
-.frame{
+.frame {
   background:var(--paper);
   border:1px solid var(--line);
   border-radius:30px;
@@ -259,7 +253,7 @@ a{color:inherit}
   box-shadow:0 28px 70px rgba(28,53,44,.13);
 }
 
-.frame img{
+.frame img {
   display:block;
   width:100%;
   height:clamp(280px,55vw,620px);
@@ -268,77 +262,97 @@ a{color:inherit}
   border-radius:20px;
 }
 
-/* STATS */
+/* STATISTICS */
 
-.stats{
+.stats {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:16px;
   margin:0 auto 86px;
 }
 
-.stat strong{
-  font-family:"Cormorant Garamond";
+.stat strong {
+  font-family:"Cormorant Garamond",serif;
   font-size:38px;
   color:var(--green);
 }
 
-.stat span{
+.stat span {
   display:block;
   color:var(--muted);
   font-size:13px;
   margin-top:5px;
 }
 
-/* SECTIONS */
+/* CONTENT SECTIONS */
 
-.section{
+.section {
   padding:0 0 88px;
 }
 
-.section h2{
+.section h2 {
   font-size:48px;
+  line-height:1.1;
   color:var(--green);
   margin:0 0 20px;
 }
 
-.section p{
+.section h3 {
+  font-size:28px;
+  line-height:1.2;
+  color:var(--green);
+  margin:0 0 14px;
+}
+
+.section p {
   font-size:17px;
   line-height:1.85;
   color:var(--muted);
+  margin-bottom:16px;
 }
 
-.two{
+.section .eyebrow {
+  font-size:12px;
+  color:var(--gold);
+  letter-spacing:.18em;
+}
+
+.two {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:22px;
 }
 
-.list{
+.list {
   padding:0;
   margin:0;
   list-style:none;
 }
 
-.list li{
+.list li {
   padding:13px 0;
   border-bottom:1px solid var(--line);
   color:var(--muted);
+  line-height:1.65;
 }
 
-.list li:before{
+.list li:last-child {
+  border-bottom:0;
+}
+
+.list li:before {
   content:"✦";
   color:var(--gold);
   margin-right:10px;
 }
 
-.chips{
+.chips {
   display:flex;
   gap:9px;
   flex-wrap:wrap;
 }
 
-.chip{
+.chip {
   padding:9px 13px;
   border-radius:999px;
   background:var(--paper);
@@ -347,9 +361,9 @@ a{color:inherit}
   color:var(--green);
 }
 
-/* ARCHITECTURE */
+/* ARCHITECTURE VISUALIZER */
 
-.arch-shell{
+.arch-shell {
   position:relative;
   overflow:hidden;
   padding:34px;
@@ -363,47 +377,46 @@ a{color:inherit}
   box-shadow:0 28px 70px rgba(28,53,44,.10);
 }
 
-.arch-grid{
+.arch-grid {
   display:grid;
-  grid-template-columns:1fr 120px 1fr;
+  grid-template-columns:1fr minmax(180px,.7fr) 1fr;
   gap:24px;
   align-items:center;
 }
 
-.arch-col{
+.arch-col {
   display:flex;
   flex-direction:column;
   gap:18px;
 }
 
-.arch-center{
+.arch-center {
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:18px;
 }
 
-.arch-node{
+.arch-node {
   padding:18px;
   border:1px solid var(--line);
   border-radius:20px;
   background:color-mix(in srgb,var(--paper) 92%,transparent);
   box-shadow:0 12px 30px rgba(24,55,44,.07);
   transition:.28s;
-  opacity:0;
-  transform:translateY(14px) scale(.98);
+  min-width:0;
 }
 
-.arch-shell.in .arch-node{
-  animation:nodeIn .55s forwards;
+.arch-shell.in .arch-node {
+  animation:nodeIn .55s both;
 }
 
-.arch-node:hover{
-  transform:translateY(-5px) scale(1.01);
+.arch-node:hover {
+  transform:translateY(-5px);
   border-color:var(--gold);
 }
 
-.arch-node .icon{
+.arch-node .icon {
   width:42px;
   height:42px;
   border-radius:14px;
@@ -413,41 +426,41 @@ a{color:inherit}
   color:var(--green);
   font-size:18px;
   margin-bottom:12px;
-  border:1px solid color-mix(in srgb,var(--green) 16%,transparent);
+  border:1px solid var(--line);
 }
 
-.arch-node h3{
+.arch-node h3 {
   font-size:24px;
   margin:0 0 5px;
   color:var(--green);
 }
 
-.arch-node p{
+.arch-node p {
   font-size:13px;
   line-height:1.6;
   margin:0;
   color:var(--muted);
 }
 
-.primary-node{
+.primary-node {
   background:linear-gradient(
     145deg,
     var(--green),
     color-mix(in srgb,var(--green) 78%,#000)
   );
-  border-color:color-mix(in srgb,var(--gold) 50%,transparent);
+  border-color:var(--gold);
 }
 
 .primary-node h3,
-.primary-node p{
+.primary-node p {
   color:var(--paper);
 }
 
-.primary-node p{
-  opacity:.8;
+.primary-node .icon {
+  color:var(--gold);
 }
 
-.arch-bus{
+.arch-bus {
   width:3px;
   min-height:390px;
   border-radius:99px;
@@ -458,57 +471,122 @@ a{color:inherit}
     var(--gold) 88%,
     transparent
   );
-  opacity:0;
-  transform:scaleY(.2);
 }
 
-.arch-shell.in .arch-bus{
-  animation:busIn .7s .35s forwards;
+.arch-shell.in .arch-bus {
+  animation:busIn .7s .35s both;
 }
 
-.arch-flow{
+.arch-flow {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:16px;
   margin-top:22px;
 }
 
-.arch-step{
+.arch-step {
   padding:15px;
   border:1px solid var(--line);
   border-radius:16px;
-  background:color-mix(in srgb,var(--paper) 84%,transparent);
+  background:var(--paper);
 }
 
-.arch-step strong{
+.arch-step strong {
   display:block;
   color:var(--green);
   margin-bottom:5px;
 }
 
-.arch-step span{
+.arch-step span {
   font-size:12px;
   color:var(--muted);
   line-height:1.5;
 }
 
-@keyframes nodeIn{
-  to{
+@keyframes nodeIn {
+  from {
+    opacity:0;
+    transform:translateY(14px) scale(.98);
+  }
+  to {
     opacity:1;
     transform:translateY(0) scale(1);
   }
 }
 
-@keyframes busIn{
-  to{
-    opacity:1;
-    transform:scaleY(1);
-  }
+@keyframes busIn {
+  from {opacity:0;transform:scaleY(.2)}
+  to {opacity:1;transform:scaleY(1)}
 }
 
-/* CTA */
+/* ENGINEERING EVIDENCE */
 
-.cta{
+.evidence {
+  padding:24px;
+  background:#0c1914;
+  color:#e8dfca;
+  border:1px solid var(--line);
+  border-radius:16px;
+  font-family:Consolas,Monaco,monospace;
+  font-size:13px;
+  line-height:1.85;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  overflow-x:auto;
+}
+
+.table-wrap {
+  overflow-x:auto;
+  margin-top:20px;
+}
+
+.test-table {
+  width:100%;
+  min-width:620px;
+  border-collapse:collapse;
+  text-align:left;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.test-table th {
+  padding:15px;
+  color:var(--green);
+  border-bottom:2px solid var(--line);
+  font-weight:700;
+}
+
+.test-table td {
+  padding:15px;
+  color:var(--muted);
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+
+.test-table tbody tr:last-child td {
+  border-bottom:0;
+}
+
+.note {
+  border-left:3px solid var(--gold);
+  background:color-mix(in srgb,var(--gold) 7%,transparent);
+  padding:16px 20px;
+  border-radius:0 12px 12px 0;
+  margin:20px 0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.75;
+}
+
+.github-icon {
+  width:17px;
+  height:17px;
+  fill:currentColor;
+}
+
+/* CALL TO ACTION */
+
+.cta {
   padding:54px;
   border-radius:32px;
   background:var(--green);
@@ -517,19 +595,20 @@ a{color:inherit}
   margin-bottom:80px;
 }
 
-.cta h2{
+.cta h2 {
   color:var(--paper);
   font-size:48px;
+  line-height:1.1;
   margin:0 0 12px;
 }
 
-.cta p{
-  color:color-mix(in srgb,var(--paper) 72%,transparent);
+.cta p {
+  color:color-mix(in srgb,var(--paper) 78%,transparent);
   max-width:650px;
   margin:0 auto 26px;
 }
 
-.cta-actions{
+.cta-actions {
   display:flex;
   justify-content:center;
   align-items:center;
@@ -537,130 +616,136 @@ a{color:inherit}
   flex-wrap:wrap;
 }
 
-.cta .demo-btn{
+.cta .demo-btn {
   border-color:var(--gold);
   background:var(--gold);
   color:#18231f;
 }
 
-.cta .demo-btn:hover{
+.cta .demo-btn:hover {
   background:#c9a75f;
 }
 
-.cta .projects-btn{
+.cta .projects-btn {
   background:transparent;
   color:var(--paper);
   border-color:color-mix(in srgb,var(--paper) 40%,transparent);
 }
 
-.cta .projects-btn:hover{
+.cta .projects-btn:hover {
   color:var(--gold);
   border-color:var(--gold);
 }
 
 /* FOOTER */
 
-.footer{
+.footer {
   border-top:1px solid var(--line);
   padding:28px 0 40px;
   color:var(--muted);
   font-size:13px;
 }
 
-.foot{
+.foot {
   display:flex;
   justify-content:space-between;
   gap:15px;
 }
 
-.reveal{
-  opacity:0;
-  transform:translateY(18px);
-  transition:.6s;
+/* ANIMATIONS */
+
+.reveal.in {
+  animation:revealIn .6s both;
 }
 
-.reveal.in{
-  opacity:1;
-  transform:none;
+@keyframes revealIn {
+  from {opacity:.4;transform:translateY(18px)}
+  to {opacity:1;transform:none}
 }
 
-@media(max-width:900px){
+/* RESPONSIVE DESIGN */
 
-  .arch-grid{
+@media(max-width:900px) {
+
+  .arch-grid {
     grid-template-columns:1fr;
   }
 
-  .arch-col{
+  .arch-col {
     display:grid;
     grid-template-columns:1fr 1fr;
   }
 
-  .arch-bus{
+  .arch-bus {
     width:100%;
     min-height:3px;
-    transform:scaleX(.2);
+    animation:none!important;
   }
 
-  .arch-shell.in .arch-bus{
-    transform:scaleX(1);
-    opacity:1;
+  .arch-center .arch-node {
+    width:100%;
   }
 
-  .arch-flow{
+  .arch-flow {
     grid-template-columns:1fr;
   }
 
 }
 
-@media(max-width:760px){
+@media(max-width:760px) {
 
-  .links a:not(.keep){
+  .links a:not(.keep) {
     display:none;
   }
 
-  .hero{
+  .hero {
     padding-top:125px;
   }
 
-  .meta,
-  .stats,
-  .two{
+  .meta,.stats,.two {
     grid-template-columns:1fr;
   }
 
-  .hero h1{
-    font-size:56px;
+  .hero h1 {
+    font-size:clamp(42px,10vw,56px);
   }
 
-  .section h2,
-  .cta h2{
+  .section h2,.cta h2 {
     font-size:38px;
   }
 
-  .frame img{
+  .frame img {
     height:330px;
   }
 
-  .cta{
+  .cta {
     padding:38px 22px;
   }
 
-  .foot{
+  .foot {
     flex-direction:column;
   }
 
-  .wrap{
-    width:min(100% - 28px,1120px);
+  .wrap {
+    width:min(calc(100% - 28px),1120px);
   }
 
-  .arch-shell{
+  .arch-shell {
     padding:22px;
   }
 
-  .arch-col{
+  .arch-col {
     grid-template-columns:1fr;
   }
 
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
 }
 
 </style>
@@ -669,6 +754,8 @@ a{color:inherit}
 <body>
 
 <div class="noise"></div>
+
+<!-- NAVIGATION -->
 
 <header class="nav">
 
@@ -680,21 +767,13 @@ a{color:inherit}
 
     <nav class="links">
 
-      <a href="index.html#services">
-        Skills
-      </a>
+      <a href="index.html#services">Skills</a>
 
-      <a class="keep" href="projects.html">
-        Projects
-      </a>
+      <a class="keep" href="projects.html">Projects</a>
 
-      <a href="index.html#about">
-        About
-      </a>
+      <a href="index.html#about">About</a>
 
-      <a href="index.html#contact">
-        Contact
-      </a>
+      <a href="index.html#contact">Contact</a>
 
       <button
         class="iconbtn"
@@ -718,48 +797,49 @@ a{color:inherit}
 
   <div class="wrap">
 
-    <a
-      href="projects.html"
-      style="text-decoration:none;color:var(--muted);font-size:14px"
-    >
+    <a href="projects.html"
+       style="text-decoration:none;color:var(--muted);font-size:14px">
       ← Back to all projects
     </a>
 
-    <p
-      class="eyebrow"
-      style="margin-top:32px"
-    >
+    <p class="eyebrow" style="margin-top:32px">
       AI Recommendation Systems · 2026
     </p>
 
-    <h1>
-      CommonGround
-    </h1>
+    <h1>CommonGround</h1>
 
     <p class="lead">
-      A full-stack AI-powered group entertainment recommendation platform
-      that interprets everyone's natural-language preferences, protects
-      genuine deal-breakers, and finds the strongest movie or TV show
-      for the group as a whole.
+      A full-stack AI-powered group entertainment recommendation
+      platform that interprets everyone's natural-language preferences,
+      protects genuine deal-breakers, and finds the strongest movie
+      or TV show for the group as a whole.
     </p>
-
-    <!-- TOP LIVE DEMO -->
 
     <div class="actions">
 
-      <a
-        class="btn primary"
-        href="https://commonground-tau.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a class="btn primary"
+         href="https://commonground-tau.vercel.app/"
+         target="_blank"
+         rel="noopener noreferrer">
         🚀 Live Demo
       </a>
 
-      <a
-        class="btn secondary"
-        href="projects.html"
-      >
+      <a class="btn secondary"
+         href="https://github.com/abambhroliya007/commonground"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <svg class="github-icon"
+             viewBox="0 0 24 24"
+             aria-hidden="true">
+          <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.16a10.8 10.8 0 0 1 5.62 0c2.14-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/>
+        </svg>
+
+        View Source Code ↗
+
+      </a>
+
+      <a class="btn secondary" href="projects.html">
         Explore all projects
       </a>
 
@@ -794,16 +874,14 @@ a{color:inherit}
 
   <div class="frame">
 
-    <img
-      src="commonground-screenshot.png"
-      alt="CommonGround group entertainment recommendation interface"
-    >
+    <img src="commonground-screenshot.png"
+         alt="CommonGround group entertainment recommendation interface">
 
   </div>
 
 </section>
 
-<!-- STATS -->
+<!-- PROJECT STATISTICS -->
 
 <section class="stats wrap">
 
@@ -824,7 +902,7 @@ a{color:inherit}
 
 </section>
 
-<!-- PROBLEM / SOLUTION -->
+<!-- PROBLEM AND SOLUTION -->
 
 <section class="section">
 
@@ -832,39 +910,49 @@ a{color:inherit}
 
     <article class="card reveal">
 
-      <p class="eyebrow">
-        01 · The problem
-      </p>
+      <p class="eyebrow">01 · The problem</p>
 
-      <h2>
-        Recommendations get harder in groups
-      </h2>
+      <h2>Recommendations get harder in groups</h2>
 
       <p>
-        Traditional recommendation systems optimize for one person.
-        Group decisions are different: preferences overlap, conflict,
-        and vary in importance. One viewer may want suspense without
-        horror, another may care about runtime, while someone else
-        may prioritize strong characters or critical acclaim.
+        Traditional recommendation systems typically optimize
+        for one person. Group decisions are different:
+        preferences overlap, conflict, and vary in importance.
+      </p>
+
+      <p>
+        One viewer may want suspense without horror, another
+        may care about runtime, while someone else may prioritize
+        strong characters or critical acclaim.
+      </p>
+
+      <p>
+        The engineering problem is to reconcile these competing
+        preferences without allowing one participant's taste
+        to override another participant's explicit restrictions.
       </p>
 
     </article>
 
     <article class="card reveal">
 
-      <p class="eyebrow">
-        02 · The solution
-      </p>
+      <p class="eyebrow">02 · The solution</p>
 
-      <h2>
-        Find the overlap without ignoring deal-breakers
-      </h2>
+      <h2>Find the overlap without ignoring deal-breakers</h2>
 
       <p>
-        CommonGround converts each person's natural-language request
-        into a structured preference profile, separates hard constraints
-        from soft preferences, retrieves real candidates, and ranks the
-        strongest compromise for the entire room.
+        CommonGround converts each person's natural-language
+        request into a structured preference profile,
+        separates hard constraints from soft preferences,
+        retrieves real candidates, and ranks suitable
+        compromises for the entire room.
+      </p>
+
+      <p>
+        Instead of asking a language model to invent a list
+        of recommendations, the application combines
+        semantic reasoning with structured entertainment
+        metadata and candidate validation.
       </p>
 
     </article>
@@ -873,19 +961,84 @@ a{color:inherit}
 
 </section>
 
-<!-- PRODUCT -->
+<!-- IMPLEMENTATION BOUNDARIES -->
 
 <section class="section">
 
   <div class="wrap">
 
-    <p class="eyebrow">
-      03 · Product
-    </p>
+    <p class="eyebrow">03 · Implementation boundaries</p>
 
-    <h2>
-      Core capabilities
-    </h2>
+    <h2>What I built</h2>
+
+    <div class="two">
+
+      <article class="card reveal">
+
+        <h3>Application engineering</h3>
+
+        <p>
+          CommonGround is an independent personal software
+          engineering project. My work focuses on integrating
+          the frontend, backend, recommendation workflow,
+          preference processing, candidate validation,
+          and presentation of group recommendations.
+        </p>
+
+        <ul class="list">
+          <li>Group room interface and participant state</li>
+          <li>Natural-language preference workflow</li>
+          <li>Recommendation pipeline integration</li>
+          <li>Candidate filtering and ranking workflow</li>
+          <li>Recommendation explanations and alternatives</li>
+        </ul>
+
+      </article>
+
+      <article class="card reveal">
+
+        <h3>Frameworks and external services</h3>
+
+        <p>
+          The application uses existing frameworks and
+          external services rather than implementing
+          language models or entertainment databases
+          from scratch.
+        </p>
+
+        <ul class="list">
+          <li>Next.js and React provide the frontend framework.</li>
+          <li>FastAPI provides the backend API framework.</li>
+          <li>Pydantic supports structured data validation.</li>
+          <li>OpenAI provides language-model capabilities.</li>
+          <li>TMDB supplies movie and television metadata.</li>
+        </ul>
+
+        <a class="btn secondary"
+           style="margin-top:20px"
+           href="https://github.com/abambhroliya007/commonground"
+           target="_blank"
+           rel="noopener noreferrer">
+          Inspect implementation ↗
+        </a>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PRODUCT CAPABILITIES -->
+
+<section class="section">
+
+  <div class="wrap">
+
+    <p class="eyebrow">04 · Product</p>
+
+    <h2>Core capabilities</h2>
 
     <div class="two">
 
@@ -908,9 +1061,10 @@ a{color:inherit}
       <div class="card reveal">
 
         <p>
-          CommonGround is designed as a consumer entertainment product,
-          not a generic AI dashboard. The same consensus engine supports
-          both movies and TV shows while normalizing different metadata
+          CommonGround is designed as a consumer
+          entertainment product, not a generic AI dashboard.
+          The same consensus engine supports both movies
+          and TV shows while normalizing different metadata
           into one recommendation pipeline.
         </p>
 
@@ -942,13 +1096,9 @@ a{color:inherit}
 
   <div class="wrap">
 
-    <p class="eyebrow">
-      04 · Architecture
-    </p>
+    <p class="eyebrow">05 · Architecture</p>
 
-    <h2>
-      How CommonGround makes a group decision
-    </h2>
+    <h2>How CommonGround makes a group decision</h2>
 
     <div class="arch-shell reveal">
 
@@ -958,49 +1108,39 @@ a{color:inherit}
 
           <article class="arch-node">
 
-            <div class="icon">
-              👥
-            </div>
+            <div class="icon">👥</div>
 
-            <h3>
-              Group Input
-            </h3>
+            <h3>Group Input</h3>
 
             <p>
-              Each participant describes what they want in natural language.
+              Each participant describes what they want
+              in natural language.
             </p>
 
           </article>
 
           <article class="arch-node">
 
-            <div class="icon">
-              ◈
-            </div>
+            <div class="icon">◈</div>
 
-            <h3>
-              Next.js Frontend
-            </h3>
+            <h3>Next.js Frontend</h3>
 
             <p>
-              Maintains room state, participants, content mode, history,
-              loading state, and recommendation results.
+              Maintains room state, participants, content mode,
+              history, loading state, and recommendation results.
             </p>
 
           </article>
 
           <article class="arch-node">
 
-            <div class="icon">
-              ↔
-            </div>
+            <div class="icon">↔</div>
 
-            <h3>
-              Preference Parser
-            </h3>
+            <h3>Preference Parser</h3>
 
             <p>
-              Converts natural language into structured preference profiles.
+              Converts natural language into structured
+              preference profiles.
             </p>
 
           </article>
@@ -1011,17 +1151,14 @@ a{color:inherit}
 
           <article class="arch-node primary-node">
 
-            <div class="icon">
-              ⚙
-            </div>
+            <div class="icon">⚙</div>
 
-            <h3>
-              Consensus Engine
-            </h3>
+            <h3>Consensus Engine</h3>
 
             <p>
-              Coordinates constraints, discovery, validation, ranking,
-              diversity, and explainability across the room.
+              Coordinates constraints, discovery, validation,
+              ranking, diversity, and explainability
+              across the room.
             </p>
 
           </article>
@@ -1030,17 +1167,14 @@ a{color:inherit}
 
           <article class="arch-node">
 
-            <div class="icon">
-              ✓
-            </div>
+            <div class="icon">✓</div>
 
-            <h3>
-              Explainable Recommendations
-            </h3>
+            <h3>Explainable Recommendations</h3>
 
             <p>
-              Returns a strongest-match recommendation plus alternatives,
-              group-fit scores, individual-fit scores, and explanations.
+              Returns a strongest-match recommendation
+              plus alternatives, group-fit scores,
+              individual-fit scores, and explanations.
             </p>
 
           </article>
@@ -1051,85 +1185,67 @@ a{color:inherit}
 
           <article class="arch-node">
 
-            <div class="icon">
-              H/S
-            </div>
+            <div class="icon">H/S</div>
 
-            <h3>
-              Hard / Soft Classification
-            </h3>
+            <h3>Hard / Soft Classification</h3>
 
             <p>
-              Separates true deal-breakers from preferences that should only
-              influence ranking.
+              Separates explicit deal-breakers from
+              preferences that influence ranking.
             </p>
 
           </article>
 
           <article class="arch-node">
 
-            <div class="icon">
-              🎬
-            </div>
+            <div class="icon">🎬</div>
 
-            <h3>
-              TMDB Discovery
-            </h3>
+            <h3>TMDB Discovery</h3>
 
             <p>
-              Retrieves real movie or television candidates using targeted,
-              expanded, and broad discovery passes.
+              Retrieves real movie or television candidates
+              using targeted, expanded, and broad discovery.
             </p>
 
           </article>
 
           <article class="arch-node">
 
-            <div class="icon">
-              ⚖
-            </div>
+            <div class="icon">⚖</div>
 
-            <h3>
-              Validation Layer
-            </h3>
+            <h3>Validation Layer</h3>
 
             <p>
-              Applies deterministic metadata filtering followed by
-              conservative semantic constraint validation.
+              Applies deterministic metadata filtering
+              followed by semantic constraint validation.
             </p>
 
           </article>
 
           <article class="arch-node">
 
-            <div class="icon">
-              AI
-            </div>
+            <div class="icon">AI</div>
 
-            <h3>
-              AI Group Ranking
-            </h3>
+            <h3>AI Group Ranking</h3>
 
             <p>
-              Evaluates how well each validated candidate represents the
-              entire room instead of matching isolated keywords.
+              Evaluates how well each validated candidate
+              represents the entire room instead of
+              matching isolated keywords.
             </p>
 
           </article>
 
           <article class="arch-node">
 
-            <div class="icon">
-              ✦
-            </div>
+            <div class="icon">✦</div>
 
-            <h3>
-              Diversity Reranking
-            </h3>
+            <h3>Diversity Reranking</h3>
 
             <p>
-              Reduces repetition, tracks previously shown titles, and
-              promotes fresh alternatives across searches.
+              Reduces repetition, tracks previously shown
+              titles, and promotes fresh alternatives
+              across searches.
             </p>
 
           </article>
@@ -1142,38 +1258,33 @@ a{color:inherit}
 
         <div class="arch-step">
 
-          <strong>
-            1. Understand
-          </strong>
+          <strong>1. Understand</strong>
 
           <span>
-            Parse every viewer's natural-language taste into structured intent.
+            Parse every viewer's natural-language taste
+            into structured intent.
           </span>
 
         </div>
 
         <div class="arch-step">
 
-          <strong>
-            2. Protect + Rank
-          </strong>
+          <strong>2. Protect + Rank</strong>
 
           <span>
-            Enforce genuine constraints while preserving flexibility for
-            subjective preferences.
+            Enforce genuine constraints while preserving
+            flexibility for subjective preferences.
           </span>
 
         </div>
 
         <div class="arch-step">
 
-          <strong>
-            3. Explain
-          </strong>
+          <strong>3. Explain</strong>
 
           <span>
-            Return recommendations that make sense for the whole room and
-            explain why they work.
+            Return recommendations that make sense for
+            the whole room and explain why they work.
           </span>
 
         </div>
@@ -1186,7 +1297,217 @@ a{color:inherit}
 
 </section>
 
-<!-- ENGINEERING -->
+<!-- ENGINEERING DESIGN DECISIONS -->
+
+<section class="section">
+
+  <div class="wrap">
+
+    <p class="eyebrow">06 · Engineering deep dive</p>
+
+    <h2>Design decisions and technical tradeoffs</h2>
+
+    <div class="two">
+
+      <article class="card reveal">
+
+        <h3>Hard constraints vs. soft preferences</h3>
+
+        <p>
+          Group recommendation systems must distinguish
+          mandatory restrictions from negotiable preferences.
+        </p>
+
+        <p>
+          Treating every preference as mandatory can eliminate
+          otherwise suitable candidates. Treating every
+          preference as optional can produce recommendations
+          that violate a participant's explicit deal-breakers.
+        </p>
+
+        <p>
+          CommonGround separates candidate eligibility
+          from recommendation ranking. Hard constraints
+          determine which candidates should remain eligible,
+          while soft preferences influence their relative fit.
+        </p>
+
+        <div class="note">
+          Design invariant: a strong preference match
+          should not compensate for a known violation
+          of an explicit hard constraint.
+        </div>
+
+      </article>
+
+      <article class="card reveal">
+
+        <h3>AI reasoning vs. deterministic logic</h3>
+
+        <p>
+          Language models are useful for interpreting
+          subjective requests, but their outputs should
+          not automatically be treated as verified data.
+        </p>
+
+        <p>
+          The architecture separates semantic interpretation
+          from structured candidate retrieval, metadata
+          validation, duplicate removal, and application
+          state management.
+        </p>
+
+        <p>
+          TMDB provides a structured source of entertainment
+          metadata, reducing reliance on model-generated
+          factual information.
+        </p>
+
+        <div class="note">
+          Tradeoff: additional external API dependencies
+          improve access to real candidate metadata but
+          introduce latency and potential service failures.
+        </div>
+
+      </article>
+
+      <article class="card reveal">
+
+        <h3>Candidate coverage vs. response latency</h3>
+
+        <p>
+          A larger candidate pool increases the opportunity
+          to find a recommendation that satisfies a
+          diverse group.
+        </p>
+
+        <p>
+          However, additional discovery and validation
+          requests also increase processing time and
+          external API usage.
+        </p>
+
+        <p>
+          Multi-pass discovery allows the system to
+          broaden its search rather than depending
+          entirely on one narrowly constrained query.
+        </p>
+
+        <div class="note">
+          Tradeoff: broader discovery improves potential
+          coverage but increases the amount of data
+          that must be retrieved and evaluated.
+        </div>
+
+      </article>
+
+      <article class="card reveal">
+
+        <h3>Individual relevance vs. group consensus</h3>
+
+        <p>
+          A title that strongly satisfies one participant
+          may be unsuitable for the rest of the room.
+        </p>
+
+        <p>
+          CommonGround approaches recommendations as
+          a group decision problem. Individual-fit
+          explanations complement overall group-fit
+          evaluation.
+        </p>
+
+        <p>
+          The objective is to identify candidates that
+          accommodate overlapping preferences while
+          respecting explicit restrictions.
+        </p>
+
+        <div class="note">
+          Tradeoff: the strongest group compromise
+          may not be any individual viewer's first choice.
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TECHNICAL PIPELINE -->
+
+<section class="section">
+
+  <div class="wrap">
+
+    <p class="eyebrow">07 · Technical evidence</p>
+
+    <h2>Recommendation processing pipeline</h2>
+
+    <div class="card reveal">
+
+      <p>
+        The following conceptual data-flow diagram
+        illustrates how preference interpretation,
+        candidate discovery, validation, and ranking
+        are separated within the recommendation system.
+      </p>
+
+      <pre class="evidence">Viewer preferences
+        |
+        v
+Structured preference parsing
+        |
+        v
+Hard / soft constraint classification
+        |
+        v
+Multi-pass candidate discovery
+        |
+        v
+TMDB-backed candidate metadata
+        |
+        v
+Deterministic metadata filtering
+        |
+        v
+Semantic constraint validation
+        |
+        v
+Group-fit and individual-fit evaluation
+        |
+        v
+Diversity and novelty reranking
+        |
+        v
+Recommendation + alternatives
+        |
+        v
+User-facing explanations</pre>
+
+      <p style="margin-top:20px">
+        Separating these responsibilities makes the
+        recommendation workflow easier to inspect
+        and reason about than a single end-to-end
+        language-model prompt.
+      </p>
+
+      <a class="btn secondary"
+         href="https://github.com/abambhroliya007/commonground"
+         target="_blank"
+         rel="noopener noreferrer">
+        Explore the source code ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ENGINEERING CHALLENGES -->
 
 <section class="section">
 
@@ -1194,13 +1515,9 @@ a{color:inherit}
 
     <article class="card reveal">
 
-      <p class="eyebrow">
-        05 · Engineering
-      </p>
+      <p class="eyebrow">08 · Engineering</p>
 
-      <h2>
-        Challenges solved
-      </h2>
+      <h2>Engineering challenges</h2>
 
       <ul class="list">
         <li>Preventing soft preferences from collapsing candidate pools</li>
@@ -1208,35 +1525,397 @@ a{color:inherit}
         <li>Retrieving diverse real candidates instead of relying on LLM memory</li>
         <li>Handling ambiguous semantic constraints conservatively</li>
         <li>Validating malformed or incomplete AI ranking output</li>
-        <li>Preventing repetitive recommendations across a session</li>
-        <li>Reducing external API latency with concurrent metadata requests</li>
+        <li>Reducing repetitive recommendations across a session</li>
+        <li>Managing external API latency and metadata requests</li>
       </ul>
 
     </article>
 
     <article class="card reveal">
 
-      <p class="eyebrow">
-        06 · Reflection
-      </p>
+      <p class="eyebrow">09 · Reflection</p>
 
-      <h2>
-        What I learned
-      </h2>
+      <h2>What I learned</h2>
 
       <p>
-        CommonGround reinforced an important design principle: AI should
-        handle the parts where semantic reasoning provides real value,
-        while deterministic logic should own constraints, IDs, numeric
-        validation, duplicate removal, candidate integrity, and state.
+        CommonGround reinforced an important design principle:
+        AI should handle the parts where semantic reasoning
+        provides real value, while deterministic logic
+        should own constraints, IDs, numeric validation,
+        duplicate removal, candidate integrity, and state.
       </p>
 
       <p>
-        The result is a hybrid recommendation architecture rather than an
-        LLM wrapper.
+        The result is a hybrid recommendation architecture
+        rather than a single language-model prompt.
+      </p>
+
+      <p>
+        Designing the application also requires considering
+        API reliability, incomplete metadata, conflicting
+        preferences, and the tradeoff between recommendation
+        quality and response time.
       </p>
 
     </article>
+
+  </div>
+
+</section>
+
+<!-- EDGE-CASE ANALYSIS -->
+
+<section class="section">
+
+  <div class="wrap">
+
+    <p class="eyebrow">10 · Edge-case analysis</p>
+
+    <h2>When recommendation constraints conflict</h2>
+
+    <div class="two">
+
+      <article class="card reveal">
+
+        <h3>Candidate-pool collapse</h3>
+
+        <p>
+          Consider a room where one viewer requests comedy,
+          another requests suspense, and a third explicitly
+          excludes horror while limiting movie runtime.
+        </p>
+
+        <p>
+          If every subjective preference is converted into
+          a mandatory search filter, the intersection of
+          eligible candidates may become unnecessarily small
+          or empty.
+        </p>
+
+        <p>
+          This is an important failure mode for systems
+          that combine several independent preference profiles.
+        </p>
+
+      </article>
+
+      <article class="card reveal">
+
+        <h3>Architectural mitigation</h3>
+
+        <p>
+          The hard/soft constraint separation addresses
+          this risk by distinguishing explicit restrictions
+          from preferences that can influence ranking.
+        </p>
+
+        <p>
+          Broader discovery can increase candidate coverage
+          without intentionally relaxing a known deal-breaker.
+          If no suitable candidate exists, the desirable
+          behavior is to communicate that limitation rather
+          than present an incompatible recommendation.
+        </p>
+
+        <p>
+          A regression test should compare the returned
+          candidates against each explicit restriction.
+        </p>
+
+      </article>
+
+    </div>
+
+    <div class="note">
+      This section describes an engineering failure mode
+      and its architectural mitigation. It is not a claim
+      of a recorded historical bug or completed regression test.
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TESTING AND VERIFICATION -->
+
+<section class="section">
+
+  <div class="wrap">
+
+    <p class="eyebrow">11 · Engineering verification</p>
+
+    <h2>Testing and correctness criteria</h2>
+
+    <p>
+      Recommendation quality involves more than returning
+      a valid movie title. The system must interpret
+      conflicting preferences, respect explicit constraints,
+      retrieve valid candidates, and provide understandable
+      explanations.
+    </p>
+
+    <div class="card reveal">
+
+      <h3>Reproducible verification scenarios</h3>
+
+      <p>
+        These manual test cases define expected application
+        behavior and the checks needed to evaluate it.
+        They are a verification plan, not a report of
+        completed test execution.
+      </p>
+
+      <div class="table-wrap">
+
+        <table class="test-table">
+
+          <thead>
+
+            <tr>
+              <th>Test scenario</th>
+              <th>Expected behavior</th>
+              <th>Verification method</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Explicit genre restriction</td>
+              <td>
+                Exclude candidates that violate a
+                clearly stated restriction.
+              </td>
+              <td>
+                Inspect candidate genres and
+                recommendation explanations.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Conflicting viewer preferences</td>
+              <td>
+                Find a reasonable compromise without
+                ignoring explicit deal-breakers.
+              </td>
+              <td>
+                Compare the recommendation against
+                each participant's input.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Maximum runtime</td>
+              <td>
+                Respect an explicit movie runtime limit.
+              </td>
+              <td>
+                Compare returned runtime against
+                the stated maximum.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Movie and television modes</td>
+              <td>
+                Return candidates of the requested
+                entertainment type.
+              </td>
+              <td>
+                Inspect the returned media metadata.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Repeated recommendation requests</td>
+              <td>
+                Promote fresh candidates when suitable
+                alternatives exist.
+              </td>
+              <td>
+                Compare results across successive searches.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Maximum participant count</td>
+              <td>
+                Process preferences from up to six viewers.
+              </td>
+              <td>
+                Create a six-person room and
+                inspect the recommendation response.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- REPRODUCIBLE EXAMPLE -->
+
+<section class="section">
+
+  <div class="wrap">
+
+    <p class="eyebrow">12 · Reproducible example</p>
+
+    <h2>From natural language to group consensus</h2>
+
+    <div class="two">
+
+      <article class="card reveal">
+
+        <h3>Example input</h3>
+
+        <pre class="evidence">Mode: Movie
+Participants: 3
+
+Viewer 1:
+Something suspenseful but not depressing.
+
+Viewer 2:
+Funny, under two hours, and no horror.
+
+Viewer 3:
+Something critically acclaimed with
+strong characters.</pre>
+
+        <p style="margin-top:18px">
+          This example combines subjective preferences,
+          an explicit genre exclusion, and a numeric
+          runtime constraint.
+        </p>
+
+      </article>
+
+      <article class="card reveal">
+
+        <h3>Acceptance criteria</h3>
+
+        <ul class="list">
+
+          <li>
+            Interpret each participant's preferences
+            independently.
+          </li>
+
+          <li>
+            Recognize the explicit horror exclusion.
+          </li>
+
+          <li>
+            Identify the runtime restriction of
+            less than 120 minutes.
+          </li>
+
+          <li>
+            Retrieve real movie candidates using TMDB.
+          </li>
+
+          <li>
+            Evaluate candidates against the
+            group's combined preferences.
+          </li>
+
+          <li>
+            Return an explainable recommendation
+            and suitable alternatives.
+          </li>
+
+        </ul>
+
+      </article>
+
+    </div>
+
+    <div class="note">
+      The example is provided so readers can reproduce
+      the scenario in the deployed application.
+      Recommendation titles may vary as candidate
+      availability and model outputs change.
+    </div>
+
+    <div class="actions">
+
+      <a class="btn primary"
+         href="https://commonground-tau.vercel.app/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Run this scenario ↗
+      </a>
+
+      <a class="btn secondary"
+         href="https://github.com/abambhroliya007/commonground"
+         target="_blank"
+         rel="noopener noreferrer">
+        Inspect source code ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LIMITATIONS -->
+
+<section class="section">
+
+  <div class="wrap">
+
+    <p class="eyebrow">13 · Engineering limitations</p>
+
+    <h2>What the system cannot guarantee</h2>
+
+    <div class="two">
+
+      <article class="card reveal">
+
+        <h3>Recommendation quality</h3>
+
+        <p>
+          Entertainment preferences are subjective.
+          A high group-fit score is an application
+          assessment rather than a guarantee that
+          every participant will enjoy the title.
+        </p>
+
+        <p>
+          Semantic interpretation may also vary when
+          user requests are ambiguous or incomplete.
+        </p>
+
+      </article>
+
+      <article class="card reveal">
+
+        <h3>External service dependencies</h3>
+
+        <p>
+          Recommendation quality depends partly on
+          the availability and completeness of
+          external metadata and language-model services.
+        </p>
+
+        <p>
+          API failures, incomplete metadata, rate limits,
+          and changing candidate availability can affect
+          response quality and latency.
+        </p>
+
+      </article>
+
+    </div>
 
   </div>
 
@@ -1250,23 +1929,53 @@ a{color:inherit}
 
     <div class="card reveal">
 
-      <p class="eyebrow">
-        07 · Roadmap
-      </p>
+      <p class="eyebrow">14 · Roadmap</p>
 
-      <h2>
-        Future improvements
-      </h2>
+      <h2>Future improvements</h2>
 
       <ul class="list">
+
+        <li>
+          Build a repeatable regression-test suite for
+          preference parsing and constraint validation.
+        </li>
+
+        <li>
+          Measure recommendation latency across
+          different room and candidate-pool sizes.
+        </li>
+
+        <li>
+          Compare alternative group-consensus
+          scoring strategies.
+        </li>
+
+        <li>
+          Evaluate recommendation quality using
+          structured participant feedback.
+        </li>
+
+        <li>
+          Improve handling of incomplete metadata
+          and unavailable external services.
+        </li>
+
         <li>Streaming-provider availability</li>
+
         <li>Persistent and shareable rooms</li>
+
         <li>Saved taste profiles</li>
+
         <li>Recommendation history</li>
+
         <li>Collaborative voting and watchlists</li>
+
         <li>Season-count and episode-length preferences</li>
+
         <li>Personalized recommendation memory</li>
+
         <li>Further latency optimization</li>
+
       </ul>
 
     </div>
@@ -1275,40 +1984,42 @@ a{color:inherit}
 
 </section>
 
-<!-- BOTTOM LIVE DEMO CTA -->
+<!-- BOTTOM CTA -->
 
 <section class="wrap">
 
   <div class="cta reveal">
 
-    <p class="eyebrow">
-      Try CommonGround
-    </p>
+    <p class="eyebrow">Try CommonGround</p>
 
-    <h2>
-      What is the strongest choice for this group?
-    </h2>
+    <h2>What is the strongest choice for this group?</h2>
 
     <p>
-      Create a room, add everyone's preferences, and let CommonGround
-      find the strongest movie or TV recommendation for the group.
+      Create a room, add everyone's preferences,
+      and let CommonGround find a suitable movie
+      or TV recommendation for the group.
+      Explore the public source code to inspect
+      the engineering behind the application.
     </p>
 
     <div class="cta-actions">
 
-      <a
-        class="btn demo-btn"
-        href="https://commonground-tau.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a class="btn demo-btn"
+         href="https://commonground-tau.vercel.app/"
+         target="_blank"
+         rel="noopener noreferrer">
         🚀 Open Live Demo
       </a>
 
-      <a
-        class="btn projects-btn"
-        href="projects.html"
-      >
+      <a class="btn projects-btn"
+         href="https://github.com/abambhroliya007/commonground"
+         target="_blank"
+         rel="noopener noreferrer">
+        View GitHub Repository ↗
+      </a>
+
+      <a class="btn projects-btn"
+         href="projects.html">
         View all projects →
       </a>
 
@@ -1320,12 +2031,14 @@ a{color:inherit}
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="footer">
 
   <div class="wrap foot">
 
     <span>
-      © <span id="year"></span> Ayush Bambhroliya
+      © <span id="year">2026</span> Ayush Bambhroliya
     </span>
 
     <span>
@@ -1336,37 +2049,45 @@ a{color:inherit}
 
 </footer>
 
-<script>
-function page(){
+<!-- PAGE FUNCTIONALITY -->
 
-  return{
+<script>
+
+function page() {
+
+  return {
 
     dark:false,
 
-    init(){
+    init() {
 
       this.dark =
-        localStorage.getItem('theme') === 'dark';
+        localStorage.getItem('theme') === 'dark' ||
+        (
+          !localStorage.getItem('theme') &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+        );
 
       this.$watch(
         'dark',
-        value =>
-          localStorage.setItem(
-            'theme',
-            value ? 'dark' : 'light'
-          )
+        value => localStorage.setItem(
+          'theme',
+          value ? 'dark' : 'light'
+        )
       );
 
       document.getElementById('year').textContent =
         new Date().getFullYear();
 
-      const observer =
-        new IntersectionObserver(
+      if ('IntersectionObserver' in window) {
+
+        const observer = new IntersectionObserver(
+
           entries => {
 
             entries.forEach(entry => {
 
-              if(entry.isIntersecting){
+              if (entry.isIntersecting) {
 
                 entry.target.classList.add('in');
 
@@ -1377,21 +2098,20 @@ function page(){
             });
 
           },
-          {
-            threshold:.1
-          }
+
+          {threshold:.1}
+
         );
 
-      document
-        .querySelectorAll('.reveal')
-        .forEach(
-          element =>
-            observer.observe(element)
-        );
+        document
+          .querySelectorAll('.reveal')
+          .forEach(element => observer.observe(element));
+
+      }
 
     },
 
-    toggle(){
+    toggle() {
 
       this.dark = !this.dark;
 
@@ -1400,14 +2120,17 @@ function page(){
   };
 
 }
+
 </script>
 
 <!-- Cloudflare Web Analytics -->
+
 <script
   defer
   src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token":"f53237763bf641c59034679ae8616a53"}'>
 </script>
+
 <!-- End Cloudflare Web Analytics -->
 
 </body>
